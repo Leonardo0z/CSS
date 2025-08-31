@@ -1,0 +1,271 @@
+/* Estilos gerais */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f9f9f9;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Cabeçalho */
+header {
+    background: linear-gradient(135deg, #2c3e50, #1a2530);
+    color: white;
+    padding: 2rem 0;
+    text-align: center;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+header p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+/* Navegação */
+nav {
+    background-color: #34495e;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav ul {
+    display: table;
+    width: 100%;
+}
+
+nav li {
+    display: table-cell;
+    text-align: center;
+}
+
+nav a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 1rem;
+    transition: background-color 0.3s;
+}
+
+nav a:hover {
+    background-color: #2c3e50;
+}
+
+/* Conteúdo principal */
+main {
+    display: table;
+    width: 100%;
+}
+
+/* Seções */
+section {
+    background: white;
+    margin-bottom: 2rem;
+    padding: 2rem;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+section h2 {
+    color: #2c3e50;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #3498db;
+}
+
+section h3 {
+    color: #34495e;
+    margin: 1.5rem 0 0.5rem;
+}
+
+/* Exemplos de código */
+.exemplo {
+    background-color: #f8f9fa;
+    border-left: 4px solid #3498db;
+    padding: 1rem;
+    margin: 1rem 0;
+    overflow-x: auto;
+}
+
+.exemplo-codigo {
+    background-color: #2d2d2d;
+    color: #f8f8f2;
+    padding: 1rem;
+    border-radius: 3px;
+    margin: 1rem 0;
+    overflow-x: auto;
+}
+
+/* Demonstrações visuais */
+.demo {
+    border: 1px solid #ddd;
+    padding: 1rem;
+    margin: 1rem 0;
+    background-color: #f8f9fa;
+}
+
+.caixa {
+    background-color: #3498db;
+    color: white;
+    padding: 1rem;
+    margin: 0.5rem;
+    text-align: center;
+}
+
+/* Tabela de referência */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+}
+
+th,
+td {
+    padding: 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+th {
+    background-color: #f2f2f2;
+    font-weight: bold;
+}
+
+tr:hover {
+    background-color: #f5f5f5;
+}
+
+/* Rodapé */
+footer {
+    background-color: #2c3e50;
+    color: white;
+    text-align: center;
+    padding: 2rem 0;
+    margin-top: 2rem;
+}
+
+/* Utilitários de layout */
+.clearfix::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+.flutuar-esquerda {
+    float: left;
+}
+
+.flutuar-direita {
+    float: right;
+}
+
+/* Cores para demonstrações */
+.cor-primaria {
+    background-color: #3498db;
+}
+
+.cor-sucesso {
+    background-color: #2ecc71;
+}
+
+.cor-aviso {
+    background-color: #f39c12;
+}
+
+.cor-perigo {
+    background-color: #e74c3c;
+}
+
+/* Exemplo de grid com float */
+.linha {
+    margin: 0 -10px;
+}
+
+.linha::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+.coluna {
+    float: left;
+    padding: 0 10px;
+}
+
+.col-1 {
+    width: 8.33%;
+}
+
+.col-2 {
+    width: 16.66%;
+}
+
+.col-3 {
+    width: 25%;
+}
+
+.col-4 {
+    width: 33.33%;
+}
+
+.col-5 {
+    width: 41.66%;
+}
+
+.col-6 {
+    width: 50%;
+}
+
+.col-7 {
+    width: 58.33%;
+}
+
+.col-8 {
+    width: 66.66%;
+}
+
+.col-9 {
+    width: 75%;
+}
+
+.col-10 {
+    width: 83.33%;
+}
+
+.col-11 {
+    width: 91.66%;
+}
+
+.col-12 {
+    width: 100%;
+}
+
+/* Media queries para responsividade */
+@media screen and (max-width: 768px) {
+    nav li {
+        display: block;
+    }
+
+    .coluna {
+        width: 100%;
+        margin-bottom: 1rem;
+    }
+}

@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentação CSS (sem Flexbox)</title>
+    <link rel="stylesheet" href="style.css" type="text/css">
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <h1>Documentação CSS (sem Flexbox)</h1>
+            <p>Guia completo de propriedades e técnicas CSS amplamente utilizadas na web</p>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#seletores">Seletores</a></li>
+            <li><a href="#box-model">Box Model</a></li>
+            <li><a href="#posicionamento">Posicionamento</a></li>
+            <li><a href="#layout">Layout</a></li>
+            <li><a href="#cores">Cores & Fundos</a></li>
+            <li><a href="#tipografia">Tipografia</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <section id="seletores">
+            <h2>Seletores CSS</h2>
+            <p>Seletores são padrões usados para selecionar elementos HTML que você deseja estilizar.</p>
+
+            <h3>Tipos de Seletores</h3>
+            <table>
+                <tr>
+                    <th>Seletor</th>
+                    <th>Exemplo</th>
+                    <th>Descrição</th>
+                </tr>
+                <tr>
+                    <td>Seletor de elemento</td>
+                    <td><code>p</code></td>
+                    <td>Seleciona todos os elementos &lt;p&gt;</td>
+                </tr>
+                <tr>
+                    <td>Seletor de classe</td>
+                    <td><code>.classe</code></td>
+                    <td>Seleciona elementos com class="classe"</td>
+                </tr>
+                <tr>
+                    <td>Seletor de ID</td>
+                    <td><code>#id</code></td>
+                    <td>Seleciona o elemento com id="id"</td>
+                </tr>
+                <tr>
+                    <td>Seletor universal</td>
+                    <td><code>*</code></td>
+                    <td>Seleciona todos os elementos</td>
+                </tr>
+                <tr>
+                    <td>Seletor de atributo</td>
+                    <td><code>[type="text"]</code></td>
+                    <td>Seleciona elementos com type="text"</td>
+                </tr>
+            </table>
+
+            <div class="exemplo-codigo">
+                <pre><code>/* Exemplo de código com seletores */
+p {
+    color: blue;
+}
+
+.destaque {
+    font-weight: bold;
+}
+
+#cabecalho {
+    background-color: #333;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+input[type="text"] {
+    border: 1px solid #ccc;
+}</code></pre>
+            </div>
+        </section>
+
+        <section id="box-model">
+            <h2>Box Model</h2>
+            <p>Todos os elementos HTML são considerados "caixas" com as propriedades: margin, border, padding e content.
+            </p>
+
+            <div class="demo" style="position: relative;">
+                <div
+                    style="margin: 30px; border: 20px solid #e74c3c; padding: 20px; background-color: #3498db; color: white; text-align: center;">
+                    Conteúdo
+                </div>
+                <div
+                    style="position: absolute; top: 0; left: 0; background: rgba(0,0,0,0.7); color: white; padding: 5px;">
+                    Margin</div>
+                <div
+                    style="position: absolute; top: 30px; left: 30px; background: rgba(231,76,60,0.7); color: white; padding: 5px;">
+                    Border</div>
+                <div
+                    style="position: absolute; top: 50px; left: 50px; background: rgba(52,152,219,0.7); color: white; padding: 5px;">
+                    Padding</div>
+                <div
+                    style="position: absolute; top: 70px; left: 70px; background: rgba(46,204,113,0.7); color: white; padding: 5px;">
+                    Content</div>
+            </div>
+
+            <div class="exemplo-codigo">
+                <pre><code>.caixa {
+    width: 300px;
+    padding: 20px;
+    border: 5px solid gray;
+    margin: 15px;
+    background-color: lightblue;
+}
+
+/* Box-sizing altera como width e height são calculados */
+.caixa-borda {
+    box-sizing: border-box; /* Inclui padding e border na largura/altura */
+}</code></pre>
+            </div>
+        </section>
+
+        <section id="posicionamento">
+            <h2>Posicionamento</h2>
+            <p>A propriedade position especifica o tipo de método de posicionamento para um elemento.</p>
+
+            <h3>Valores de Posicionamento</h3>
+            <table>
+                <tr>
+                    <th>Valor</th>
+                    <th>Descrição</th>
+                </tr>
+                <tr>
+                    <td>static</td>
+                    <td>Padrão. Elementos são posicionados de acordo com o fluxo normal do documento.</td>
+                </tr>
+                <tr>
+                    <td>relative</td>
+                    <td>Posicionado relativamente à sua posição normal.</td>
+                </tr>
+                <tr>
+                    <td>absolute</td>
+                    <td>Posicionado relativamente ao ancestral posicionado mais próximo.</td>
+                </tr>
+                <tr>
+                    <td>fixed</td>
+                    <td>Posicionado relativamente à viewport (janela do navegador).</td>
+                </tr>
+                <tr>
+                    <td>sticky</td>
+                    <td>Alterna entre relative e fixed baseado na rolagem.</td>
+                </tr>
+            </table>
+
+            <div class="demo" style="position: relative; height: 200px; border: 1px solid #ddd;">
+                <div style="position: static; left: 20px; background-color: #3498db;" class="caixa">static (left
+                    ignorado)</div>
+                <div style="position: relative; left: 20px; top: 10px; background-color: #2ecc71;" class="caixa">
+                    relative</div>
+                <div style="position: absolute; right: 10px; top: 10px; background-color: #f39c12;" class="caixa">
+                    absolute</div>
+                <div style="position: fixed; bottom: 10px; right: 10px; background-color: #e74c3c;" class="caixa">fixed
+                    (fixo na janela)</div>
+            </div>
+
+            <div class="exemplo-codigo">
+                <pre><code>div.static {
+    position: static;
+    border: 3px solid #73AD21;
+}
+
+div.relative {
+    position: relative;
+    left: 30px;
+    border: 3px solid #73AD21;
+}
+
+div.absolute {
+    position: absolute;
+    top: 80px;
+    right: 0;
+    width: 200px;
+    height: 100px;
+    border: 3px solid #73AD21;
+}
+
+div.fixed {
+    position: fixed;
+    bottom: 0;
+    right: 0;
+    width: 300px;
+    border: 3px solid #73AD21;
+}</code></pre>
+            </div>
+        </section>
+
+        <section id="layout">
+            <h2>Técnicas de Layout (sem Flexbox)</h2>
+            <p>Antes do Flexbox, os desenvolvedores usavam várias técnicas para criar layouts.</p>
+
+            <h3>Float para Layout</h3>
+            <p>Elementos flutuantes eram a principal maneira de criar layouts de várias colunas.</p>
+
+            <div class="demo clearfix" style="border: 1px solid #ddd; padding: 10px;">
+                <div class="caixa flutuar-esquerda" style="width: 30%;">Coluna Esquerda (float: left)</div>
+                <div class="caixa flutuar-direita" style="width: 30%;">Coluna Direita (float: right)</div>
+                <div class="caixa" style="margin: 0 35%;">Coluna Central (com margens)</div>
+            </div>
+
+            <div class="exemplo-codigo">
+                <pre><code>/* Limpar floats */
+.clearfix::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+.coluna {
+    float: left;
+    width: 33.33%;
+    padding: 10px;
+}
+
+/* Layout de duas colunas */
+.sidebar {
+    float: left;
+    width: 25%;
+}
+
+.conteudo {
+    float: left;
+    width: 75%;
+}</code></pre>
+            </div>
+
+            <h3>Display: Table para Layout</h3>
+            <p>Imita o comportamento de tabelas para criar layouts consistentes.</p>
+
+            <div class="demo" style="display: table; width: 100%; border-collapse: collapse;">
+                <div style="display: table-row;">
+                    <div style="display: table-cell; padding: 10px; border: 1px solid #ddd; vertical-align: top;">Célula
+                        1</div>
+                    <div style="display: table-cell; padding: 10px; border: 1px solid #ddd; vertical-align: middle;">
+                        Célula 2</div>
+                    <div style="display: table-cell; padding: 10px; border: 1px solid #ddd; vertical-align: bottom;">
+                        Célula 3</div>
+                </div>
+            </div>
+
+            <div class="exemplo-codigo">
+                <pre><code>.tabela {
+    display: table;
+    width: 100%;
+}
+
+.linha {
+    display: table-row;
+}
+
+.celula {
+    display: table-cell;
+    padding: 10px;
+    border: 1px solid #ccc;
+    vertical-align: middle;
+}</code></pre>
+            </div>
+
+            <h3>Inline-Block para Layout</h3>
+            <p>Elementos inline-block podem ser usados para criar grids.</p>
+
+            <div class="demo">
+                <div
+                    style="display: inline-block; width: 32%; margin-right: 1%; vertical-align: top; background: #3498db; color: white; padding: 10px;">
+                    Bloco 1</div>
+                <div
+                    style="display: inline-block; width: 32%; margin-right: 1%; vertical-align: top; background: #2ecc71; color: white; padding: 10px;">
+                    Bloco 2</div>
+                <div
+                    style="display: inline-block; width: 32%; vertical-align: top; background: #f39c12; color: white; padding: 10px;">
+                    Bloco 3</div>
+            </div>
+
+            <div class="exemplo-codigo">
+                <pre><code>.bloco {
+    display: inline-block;
+    width: 30%;
+    margin-right: 3%;
+    vertical-align: top;
+}
+
+/* Remover margem do último elemento */
+.bloco:last-child {
+    margin-right: 0;
+}</code></pre>
+            </div>
+        </section>
+
+        <section id="cores">
+            <h2>Cores e Fundos</h2>
+            <p>CSS oferece várias formas de definir cores e estilizar fundos de elementos.</p>
+
+            <h3>Formas de Definir Cores</h3>
+            <div class="demo">
+                <div style="background-color: red; color: white; padding: 10px; margin: 5px;">Nome (red)</div>
+                <div style="background-color: #ff0000; color: white; padding: 10px; margin: 5px;">Hexadecimal (#ff0000)
+                </div>
+                <div style="background-color: rgb(255, 0, 0); color: white; padding: 10px; margin: 5px;">RGB (rgb(255,
+                    0, 0))</div>
+                <div style="background-color: rgba(255, 0, 0, 0.5); color: white; padding: 10px; margin: 5px;">RGBA
+                    (rgba(255, 0, 0, 0.5))</div>
+                <div style="background-color: hsl(0, 100%, 50%); color: white; padding: 10px; margin: 5px;">HSL (hsl(0,
+                    100%, 50%))</div>
+            </div>
+
+            <h3>Propriedades de Fundo</h3>
+            <div class="demo" style="background-image: url('data:image/svg+xml;utf8,<svg xmlns=\"
+                http://www.w3.org/2000/svg\" width=\"40\" height=\"40\" viewBox=\"0 0 40 40\">
+                <rect width=\"20\" height=\"20\" fill=\"%233498db\" fill-opacity=\"0.2\" />
+                <rect x=\"20\" y=\"20\" width=\"20\" height=\"20\" fill=\"%233498db\" fill-opacity=\"0.2\" /></svg>');
+                background-repeat: no-repeat;
+                background-position: center;
+                background-size: cover;
+                height: 150px;
+                border: 1px solid #ddd;
+                color: white;
+                text-shadow: 1px 1px 3px rgba(0,0,0,0.7);
+                display: flex;
+                align-items: center;
+                justify-content: center;">
+                Exemplo de fundo com imagem
+            </div>
+
+            <div class="exemplo-codigo">
+                <pre><code>div {
+    /* Cor de fundo */
+    background-color: #f0f0f0;
+    
+    /* Imagem de fundo */
+    background-image: url("imagem.jpg");
+    
+    /* Repetição do fundo */
+    background-repeat: no-repeat;
+    
+    /* Posição do fundo */
+    background-position: center top;
+    
+    /* Tamanho do fundo */
+    background-size: cover;
+    
+    /* Fixar fundo durante rolagem */
+    background-attachment: fixed;
+    
+    /* shorthand */
+    background: #f0f0f0 url("imagem.jpg") no-repeat center top/cover fixed;
+}</code></pre>
+            </div>
+        </section>
+
+        <section id="tipografia">
+            <h2>Tipografia e Texto</h2>
+            <p>CSS oferece diversas propriedades para controlar a aparência do texto.</p>
+
+            <h3>Propriedades de Texto</h3>
+            <div class="demo">
+                <p style="font-family: 'Times New Roman', serif;">Fonte serifada (Times New Roman)</p>
+                <p style="font-family: Arial, sans-serif;">Fonte sans-serif (Arial)</p>
+                <p style="font-family: 'Courier New', monospace;">Fonte monoespaçada (Courier New)</p>
+                <p style="font-size: 24px;">Texto com tamanho 24px</p>
+                <p style="font-weight: bold;">Texto em negrito</p>
+                <p style="font-style: italic;">Texto em itálico</p>
+                <p style="text-align: center;">Texto centralizado</p>
+                <p style="text-decoration: underline;">Texto sublinhado</p>
+                <p style="text-transform: uppercase;">texto em maiúsculas</p>
+                <p style="line-height: 2;">Texto com entrelinha de 2 (maior espaçamento entre linhas)</p>
+                <p style="letter-spacing: 3px;">Texto com espaçamento entre letras</p>
+                <p style="word-spacing: 10px;">Texto com espaçamento entre palavras</p>
+            </div>
+
+            <div class="exemplo-codigo">
+                <pre><code>body {
+    /* Família de fontes */
+    font-family: Arial, Helvetica, sans-serif;
+    
+    /* Tamanho da fonte */
+    font-size: 16px;
+    
+    /* Peso da fonte */
+    font-weight: normal;
+    
+    /* Estilo da fonte */
+    font-style: normal;
+    
+    /* Alinhamento de texto */
+    text-align: left;
+    
+    /* Decoração de texto */
+    text-decoration: none;
+    
+    /* Transformação de texto */
+    text-transform: none;
+    
+    /* Altura da linha */
+    line-height: 1.5;
+    
+    /* Espaçamento entre letras */
+    letter-spacing: normal;
+    
+    /* Espaçamento entre palavras */
+    word-spacing: normal;
+    
+    /* Sombra de texto */
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+}</code></pre>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>Documentação CSS &copy; 2023 - Técnicas amplamente utilizadas na web (sem Flexbox)</p>
+        </div>
+    </footer>
+</body>
+
+</html>
